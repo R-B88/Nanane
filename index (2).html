@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mon Élan — Cap Février 2027</title>
+  <style>
+    :root {
+      --bg: #FAF7F4;
+      --card: #FFFFFF;
+      --primary: #E06D53;
+      --primary-soft: #FDECE8;
+      --secondary: #2A7B76;
+      --secondary-soft: #E4F3F1;
+      --accent: #E9A84C;
+      --accent-soft: #FDF4E3;
+      --text: #1F2421;
+      --muted: #6C757D;
+      --border: #EAE3DC;
+      --shadow: 0 4px 16px rgba(31, 36, 33, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 86px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #E06D53 0%, #D95B43 100%);
+      color: #fff;
+      padding: 20px 18px 22px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(224, 109, 83, 0.22);
+      max-width: 480px;
+      margin: 0 auto 12px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge-cap {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .score-banner {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .score-banner strong { font-size: 20px; }
+    .score-banner span { font-size: 12px; opacity: 0.92; display: block; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 12px;
+      z-index: 100;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn span.ico { font-size: 18px; }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .week-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .week-scroller::-webkit-scrollbar { display: none; }
+
+    .week-pill {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .week-pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .week-pill.special {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .week-pill.special.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .context-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .context-tag.travel { background: var(--accent-soft); color: #9C6314; }
+
+    /* Daily Day Selector & Checklist */
+    .day-selector {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FAF7F4;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .day-tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .day-tab.complete-day:not(.active) {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-item.done {
+      background: var(--secondary-soft);
+      border-color: #B6DDD9;
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkbox-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #C5BEB7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .check-item.done .checkbox-circle {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .check-title { font-weight: 600; font-size: 14px; }
+    .check-sub { font-size: 12px; color: var(--muted); }
+    .weight-badge {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #FAF7F4;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .workout-box {
+      background: #FAF7F4;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px dashed #D6CCC2;
+    }
+
+    .workout-box h4 { font-size: 14px; color: var(--primary); margin-bottom: 6px; }
+    .exo-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 1px solid #EDE6DF;
+    }
+    .exo-row:last-child { border-bottom: none; }
+
+    .meal-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .portion-list {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .portion-list li {
+      padding: 4px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    .portion-list li span:last-child { font-weight: 700; color: var(--text); }
+
+    /* Goal & Trends */
+    .goal-banner {
+      background: linear-gradient(135deg, #2A7B76 0%, #226662 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #F4C06E;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .goal-msg {
+      font-size: 12px;
+      opacity: 0.95;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: #FAF7F4;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 19px; font-weight: 800; margin: 2px 0; }
+    .kpi-trend { font-size: 11px; font-weight: 700; }
+    .trend-good { color: var(--secondary); }
+    .trend-warn { color: var(--primary); }
+    .trend-neutral { color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 8px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .history-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div id="toast" class="toast">Enregistré !</div>
+
+<header>
+  <div class="header-top">
+    <span class="badge-cap">Cap : 28% MG • Fév. 2027</span>
+    <span class="badge-cap" id="header-week-badge">Semaine 1 / 9</span>
+  </div>
+  <h1>Mon Élan & Énergie ✨</h1>
+  <p id="header-quote">Un pas après l'autre, la régularité fait toute la différence.</p>
+  <div class="score-banner">
+    <div>
+      <span>Score pondéré de la semaine</span>
+      <strong id="weekly-score">0%</strong>
+    </div>
+    <div style="text-align:right;">
+      <span>Série active</span>
+      <strong id="streak-count">0 sem. 🔥</strong>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ONGLET 1 : SEMAINE & CHECKLISTS -->
+  <section id="tab-week" class="tab-section active">
+    <div class="week-scroller" id="week-scroller"></div>
+
+    <!-- CHECKLIST QUOTIDIENNE -->
+    <div class="card">
+      <div class="card-title">
+        <span>☀️ Checklist quotidienne</span>
+        <span style="font-size:12px; color:var(--secondary); font-weight:700;" id="daily-summary">0/2 validés</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        Choisis le jour de la semaine pour valider tes repères du jour :
+      </p>
+      <div class="day-selector" id="day-selector"></div>
+      <div id="daily-checklist"></div>
+    </div>
+
+    <!-- CHECKLIST HEBDOMADAIRE SPORT -->
+    <div class="card">
+      <div class="card-title">
+        <span id="week-title">Semaine 1</span>
+        <span style="font-size:12px; color:var(--muted);" id="week-dates">7 – 13 déc.</span>
+      </div>
+      <div id="week-context-tag" class="context-tag">Semaine normale</div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Objectif sport de la semaine (poids fort du score : 55%) :
+      </p>
+      <div id="sport-checklist"></div>
+    </div>
+
+    <!-- SÉANCES MAISON -->
+    <div class="card" id="home-workout-card">
+      <div class="card-title">
+        <span>🏠 Séances Maison Express (Sans matériel)</span>
+        <span style="font-size:11px; color:var(--primary); font-weight:700;">25-30 min</span>
+      </div>
+      <p style="font-size:12px; color:var(--muted);">
+        Idéal du <strong>16 au 27 déc.</strong>, pendant la <strong>semaine du 10 janv.</strong> ou pour tonifier le ventre et le corps sans salle.
+      </p>
+
+      <div class="workout-box">
+        <h4>Circuit A — Ventre tonique & Bas du corps (3 à 4 tours)</h4>
+        <div class="exo-row"><span>1. Squats poids du corps (tempo lent)</span><strong>15 répétitions</strong></div>
+        <div class="exo-row"><span>2. Fentes arrière alternées</span><strong>10 / jambe</strong></div>
+        <div class="exo-row"><span>3. Pont fessier au sol (pause 2s en haut)</span><strong>15 répétitions</strong></div>
+        <div class="exo-row"><span>4. Planche gainage sur avant-bras</span><strong>30 à 40 sec</strong></div>
+        <div class="exo-row"><span>5. Dead bug (abdos profonds)</span><strong>8 / côté</strong></div>
+        <p style="font-size:11px; color:var(--muted); margin-top:6px;">⏱️ Repos : 45 sec à 1 min entre chaque tour.</p>
+      </div>
+
+      <div class="workout-box">
+        <h4>Circuit B — Cardio doux & Haut du corps (3 à 4 tours)</h4>
+        <div class="exo-row"><span>1. Pompes inclinées (table, canapé ou mur)</span><strong>10 à 12 répétitions</strong></div>
+        <div class="exo-row"><span>2. Superman au sol (renforcement dos)</span><strong>12 répétitions</strong></div>
+        <div class="exo-row"><span>3. Montées de genoux dynamiques (ou marche rapide)</span><strong>40 sec</strong></div>
+        <div class="exo-row"><span>4. Dips sur chaise / rebord solide</span><strong>10 répétitions</strong></div>
+        <div class="exo-row"><span>5. Gainage latéral (ou planche classique)</span><strong>25 sec / côté</strong></div>
+        <p style="font-size:11px; color:var(--muted); margin-top:6px;">⏱️ Repos : 45 sec à 1 min entre chaque tour.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONGLET 2 : ASSIETTE & IDÉES REPAS -->
+  <section id="tab-food" class="tab-section">
+    <div class="card">
+      <div class="card-title">
+        <span>⚖️ Repères assiette (zéro calcul de calories)</span>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
+        On garde les protéines pour préserver le muscle et on ajuste les féculents pour affiner le ventre. Sans avoine, chou-fleur, choux de Bruxelles ni feta.
+      </p>
+      <ul class="portion-list">
+        <li><span>🍗 Protéines (poulet, dinde, poisson, œufs)</span><span>130 – 150 g cuit</span></li>
+        <li><span>🍚 Féculents (riz, quinoa, pâtes, semoule)</span><span>100 – 130 g cuit</span></li>
+        <li><span>🥔 Ou Pommes de terre / patate douce</span><span>180 – 200 g cuit</span></li>
+        <li><span>🥦 Légumes (courgette, brocoli, carotte, haricots...)</span><span>À volonté (½ assiette)</span></li>
+        <li><span>🫒 Huile d'olive / avocat / oléagineux</span><span>1 c. à soupe / repas</span></li>
+        <li><span>💧 Eau dans la journée</span><span>≥ 1,5 L / jour</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>💡 Idées de repas rapides & gourmands</span>
+      </div>
+
+      <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <span class="meal-tag">Petit-déjeuner</span>
+        <p style="font-size:13px; margin-top:6px;">
+          • 2 œufs (brouillés ou omelette) + 2 tranches de pain complet + quelques tomates cerises.<br>
+          • Ou yaourt nature / skyr / soja + 1 fruit coupé + 10 amandes + 1 carré de chocolat noir.
+        </p>
+      </div>
+
+      <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <span class="meal-tag">Déjeuner (Batch cooking)</span>
+        <p style="font-size:13px; margin-top:6px;">
+          • <strong>Bowl Quinoa & Poulet :</strong> 120 g de quinoa cuit + 140 g d'émincé de poulet citron-paprika + courgettes et poivrons rôtis.<br>
+          • <strong>Assiette Méditerranéenne :</strong> 120 g de riz basmati cuit + 150 g de filet de cabillaud ou saumon + haricots verts & carottes vapeur.
+        </p>
+      </div>
+
+      <div style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+        <span class="meal-tag">Collation anti-craquage</span>
+        <p style="font-size:13px; margin-top:6px;">
+          • 1 pomme ou 1 banane + 1 yaourt nature (ou 15 g de noix/noisettes).
+        </p>
+      </div>
+
+      <div>
+        <span class="meal-tag">Dîner léger (confort digestif & ventre)</span>
+        <p style="font-size:13px; margin-top:6px;">
+          • 140 g de dinde ou omelette 3 œufs + grande poêlée de légumes (courgettes, épinards, champignons) + 80 à 100 g de féculents cuits (ou soupe maison).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONGLET 3 : PROGRÈS & OBJECTIF 28% MG -->
+  <section id="tab-progress" class="tab-section">
+    <div class="goal-banner">
+      <div class="goal-top">
+        <span>🎯 CAP MASSE GRASSE : 30,9% → 28,0%</span>
+        <span id="fat-goal-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="fat-progress-bar" style="width: 0%;"></div>
+      </div>
+      <div class="goal-msg" id="fat-goal-msg">
+        Départ à 30,9% : chaque dixième de point perdu te rapproche d'une silhouette plus affinée et tonique.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📈 Tendances depuis le départ (28 sept.)</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">MASSE GRASSE (CAP 28%)</div>
+          <div class="kpi-val" id="kpi-fat">30.9 %</div>
+          <div class="kpi-trend trend-neutral" id="trend-fat">Reste 2,9 pts vers 28%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">TOUR DE TAILLE (VENTRE)</div>
+          <div class="kpi-val" id="kpi-waist">-- cm</div>
+          <div class="kpi-trend trend-neutral" id="trend-waist">À renseigner</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MASSE MUSCULAIRE</div>
+          <div class="kpi-val" id="kpi-muscle">38.7 kg</div>
+          <div class="kpi-trend trend-neutral" id="trend-muscle">Réf : 38.66 kg (à préserver)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">POIDS BALANCE</div>
+          <div class="kpi-val" id="kpi-weight">59.5 kg</div>
+          <div class="kpi-trend trend-neutral" id="trend-weight">Réf : 59.5 kg</div>
+        </div>
+      </div>
+      <p style="font-size:11px; color:var(--muted);">
+        💡 L'objectif prioritaire est de faire baisser la masse grasse vers 28% et d'affiner le tour de taille tout en gardant ta masse musculaire.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>➕ Ajouter une mesure</span>
+      </div>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>Date</label>
+          <input type="date" id="in-date" />
+        </div>
+        <div class="input-group">
+          <label>Masse grasse (%)</label>
+          <input type="number" step="0.1" placeholder="ex: 30.2" id="in-fat" />
+        </div>
+        <div class="input-group">
+          <label>Tour de taille (cm)</label>
+          <input type="number" step="0.5" placeholder="ex: 74" id="in-waist" />
+        </div>
+        <div class="input-group">
+          <label>Muscle (kg)</label>
+          <input type="number" step="0.1" placeholder="ex: 38.7" id="in-muscle" />
+        </div>
+        <div class="input-group">
+          <label>Poids (kg)</label>
+          <input type="number" step="0.1" placeholder="ex: 59.0" id="in-weight" />
+        </div>
+        <div class="input-group">
+          <label>Graisse viscérale</label>
+          <input type="number" step="1" placeholder="ex: 5" id="in-visceral" />
+        </div>
+      </div>
+      <button class="btn-primary" onclick="addMeasurement()">Enregistrer mes mesures</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🗂️ Historique</span>
+      </div>
+      <div id="history-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>💾 Sauvegarde des données</span></div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Sauvegarde locale sur ce téléphone + export/import JSON disponible à tout moment.
+      </p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-secondary" onclick="exportData()">Exporter JSON</button>
+        <label class="btn-secondary" style="cursor:pointer;">
+          Importer JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('week', this)">
+    <span class="ico">✅</span>
+    <span>Ma Semaine</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('food', this)">
+    <span class="ico">🥗</span>
+    <span>Assiette</span>
+  </button>
+  <button class="nav-btn" onclick="switchTab('progress', this)">
+    <span class="ico">📊</span>
+    <span>Progrès</span>
+  </button>
+</nav>
+
+<script>
+  const START_FAT = 30.9;
+  const TARGET_FAT = 28.0;
+  const DAY_NAMES = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+
+  const WEEKS_PLAN = [
+    {
+      id: 1, label: "Sem 1", dates: "7 – 13 déc.", type: "normal",
+      tag: "Semaine normale • Lancement",
+      quote: "C'est parti ! Pose les bases cette semaine sans te mettre la pression.",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu (au choix en semaine)" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu (au choix en semaine)" },
+        { id: "run", title: "Course plaisir week-end", sub: "~50 min ou 7 km en aisance respiratoire" }
+      ]
+    },
+    {
+      id: 2, label: "Sem 2", dates: "14 – 20 déc.", type: "travel",
+      tag: "Déplacement dès le 16 déc. • Mode hybride",
+      quote: "1 séance en salle avant de partir + 1 circuit maison : zéro rupture de rythme !",
+      tasks: [
+        { id: "s1", title: "Séance Salle (Lun ou Mar)", sub: "Avant le départ du mercredi 16 déc." },
+        { id: "s2", title: "Séance Maison Express", sub: "Circuit A ou B (25-30 min sans matériel)" },
+        { id: "run", title: "Course plaisir week-end", sub: "45-50 min dehors pour s'aérer" }
+      ]
+    },
+    {
+      id: 3, label: "Sem 3", dates: "21 – 27 déc.", type: "travel",
+      tag: "Déplacement perso (sans salle) • 100% adaptable",
+      quote: "Pas de salle ? Pas grave ! 2 circuits de 25 min suffisent pour garder ton tonus.",
+      tasks: [
+        { id: "s1", title: "Séance Maison — Circuit A", sub: "Ventre tonique & bas du corps (25-30 min)" },
+        { id: "s2", title: "Séance Maison — Circuit B", sub: "Haut du corps & cardio doux (25-30 min)" },
+        { id: "run", title: "Course plaisir week-end", sub: "45-50 min en aisance respiratoire" }
+      ]
+    },
+    {
+      id: 4, label: "Sem 4", dates: "28 déc. – 3 janv.", type: "normal",
+      tag: "Retour à la normale • Cap Nouvelle Année",
+      quote: "De retour dans tes repères : retrouve le plaisir de tes cours en salle !",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu" },
+        { id: "run", title: "Course plaisir week-end", sub: "~50 min ou 7 km dehors" }
+      ]
+    },
+    {
+      id: 5, label: "Sem 5", dates: "4 – 10 janv.", type: "normal",
+      tag: "Semaine pleine avant les vacances",
+      quote: "Tu es déjà à mi-parcours ! Continue sur cette belle lancée.",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu" },
+        { id: "run", title: "Course ou marche active", sub: "Avant ou pendant le départ en vacances" }
+      ]
+    },
+    {
+      id: 6, label: "Sem 6", dates: "11 – 17 janv.", type: "travel",
+      tag: "🌴 Semaine Vacances • Zéro culpabilité",
+      quote: "Profite à fond ! Bouge pour le plaisir, sans contrainte.",
+      tasks: [
+        { id: "s1", title: "Séance liberté #1", sub: "Marche active 45 min ou Circuit Maison" },
+        { id: "s2", title: "Séance liberté #2", sub: "Course découverte ou Circuit Maison" }
+      ]
+    },
+    {
+      id: 7, label: "Sem 7", dates: "18 – 24 janv.", type: "normal",
+      tag: "Reprise post-vacances • Dernière ligne droite",
+      quote: "Plus que 3 semaines jusqu'à l'objectif de février, tu as déjà le rythme !",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu" },
+        { id: "run", title: "Course plaisir week-end", sub: "~50 min ou 7 km en aisance respiratoire" }
+      ]
+    },
+    {
+      id: 8, label: "Sem 8", dates: "25 – 31 janv.", type: "normal",
+      tag: "Consolidation & Énergie",
+      quote: "Sens la différence sur ton énergie et la finesse de ta silhouette.",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu" },
+        { id: "run", title: "Course plaisir week-end", sub: "~50 min ou 7 km dehors" }
+      ]
+    },
+    {
+      id: 9, label: "Sem 9", dates: "1 – 7 fév.", type: "normal",
+      tag: "🎯 1ère semaine de Février • Bilan !",
+      quote: "Bravo pour ces 9 semaines ! Pense à noter ton tour de taille et ton % de masse grasse.",
+      tasks: [
+        { id: "s1", title: "Séance Salle #1", sub: "Cours cardio ou muscu" },
+        { id: "s2", title: "Séance Salle #2", sub: "Cours cardio ou muscu" },
+        { id: "run", title: "Course célébration week-end", sub: "50 min / 7 km avec le sourire" }
+      ]
+    }
+  ];
+
+  const DEFAULT_STATE = {
+    selectedWeek: 1,
+    selectedDay: 0,
+    progress: {}, // { weekId: { tasks: {}, daily: [ { meals: bool, water: bool }, ... ] } }
+    measurements: [
+      { date: "2026-09-28", weight: 59.5, fat: 30.9, muscle: 38.66, visceral: 5, waist: null }
+    ]
+  };
+
+  let state = JSON.parse(localStorage.getItem("elan_femme_v2")) || DEFAULT_STATE;
+
+  function saveState() {
+    localStorage.setItem("elan_femme_v2", JSON.stringify(state));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+
+  function getWeekData(weekId) {
+    if (!state.progress[weekId]) {
+      state.progress[weekId] = {
+        tasks: {},
+        daily: Array.from({ length: 7 }, () => ({ meals: false, water: false }))
+      };
+    }
+    if (!state.progress[weekId].daily) {
+      state.progress[weekId].daily = Array.from({ length: 7 }, () => ({ meals: false, water: false }));
+    }
+    return state.progress[weekId];
+  }
+
+  // Pondération logique :
+  // Sport (55 pts) : priorité absolue pour la régularité et le tonus
+  // Repas (25 pts) : objectif 5j/7 pour 100% de ce bloc
+  // Eau >= 1,5L (20 pts) : objectif 5j/7 pour 100% de ce bloc (oubli ponctuel peu pénalisant)
+  function calculateWeekScore(weekId) {
+    const plan = WEEKS_PLAN.find(w => w.id === weekId);
+    const data = getWeekData(weekId);
+
+    const totalTasks = plan.tasks.length;
+    const doneTasks = plan.tasks.filter(t => data.tasks[t.id]).length;
+    const sportPts = totalTasks > 0 ? (doneTasks / totalTasks) * 55 : 55;
+
+    const mealDays = data.daily.filter(d => d.meals).length;
+    const mealPts = Math.min(mealDays / 5, 1) * 25;
+
+    const waterDays = data.daily.filter(d => d.water).length;
+    const waterPts = Math.min(waterDays / 5, 1) * 20;
+
+    return Math.round(sportPts + mealPts + waterPts);
+  }
+
+  function calculateStreak() {
+    let streak = 0;
+    for (let i = 1; i <= 9; i++) {
+      if (calculateWeekScore(i) >= 70) streak++;
+    }
+    return streak;
+  }
+
+  function renderWeek() {
+    const scroller = document.getElementById("week-scroller");
+    scroller.innerHTML = "";
+    WEEKS_PLAN.forEach(w => {
+      const btn = document.createElement("button");
+      btn.className = `week-pill ${w.type === 'travel' ? 'special' : ''} ${state.selectedWeek === w.id ? 'active' : ''}`;
+      btn.innerHTML = `${w.label}<br><span style="font-size:10px;opacity:0.8;">${w.dates.split('–')[0].trim()}</span>`;
+      btn.onclick = () => {
+        state.selectedWeek = w.id;
+        saveState();
+        renderWeek();
+      };
+      scroller.appendChild(btn);
+    });
+
+    const current = WEEKS_PLAN.find(w => w.id === state.selectedWeek);
+    const wData = getWeekData(current.id);
+    const dIdx = state.selectedDay || 0;
+    const dayObj = wData.daily[dIdx];
+
+    document.getElementById("header-week-badge").textContent = `Semaine ${current.id} / 9`;
+    document.getElementById("header-quote").textContent = current.quote;
+    document.getElementById("week-title").textContent = `Semaine ${current.id}`;
+    document.getElementById("week-dates").textContent = current.dates;
+
+    const tagEl = document.getElementById("week-context-tag");
+    tagEl.textContent = current.tag;
+    tagEl.className = `context-tag ${current.type === 'travel' ? 'travel' : ''}`;
+
+    // Day selector
+    const daySel = document.getElementById("day-selector");
+    daySel.innerHTML = "";
+    DAY_NAMES.forEach((name, idx) => {
+      const dItem = wData.daily[idx];
+      const isComplete = dItem.meals && dItem.water;
+      const btn = document.createElement("button");
+      btn.className = `day-tab ${idx === dIdx ? 'active' : ''} ${isComplete ? 'complete-day' : ''}`;
+      btn.textContent = name;
+      btn.onclick = () => {
+        state.selectedDay = idx;
+        saveState();
+        renderWeek();
+      };
+      daySel.appendChild(btn);
+    });
+
+    // Daily checklist
+    const dailyList = document.getElementById("daily-checklist");
+    dailyList.innerHTML = "";
+    const dailyItems = [
+      {
+        key: "meals",
+        title: `Repas validés (${DAY_NAMES[dIdx]})`,
+        sub: "Prise des repas et portions simples respectées",
+        weight: "25% / sem."
+      },
+      {
+        key: "water",
+        title: `Hydratation ≥ 1,5 L (${DAY_NAMES[dIdx]})`,
+        sub: "Au moins 1,5 litre d'eau bu dans la journée",
+        weight: "20% / sem."
+      }
+    ];
+
+    dailyItems.forEach(item => {
+      const done = !!dayObj[item.key];
+      const div = document.createElement("div");
+      div.className = `check-item ${done ? 'done' : ''}`;
+      div.innerHTML = `
+        <div class="check-left">
+          <div class="checkbox-circle">${done ? '✓' : ''}</div>
+          <div>
+            <div class="check-title">${item.title}</div>
+            <div class="check-sub">${item.sub}</div>
+          </div>
+        </div>
+        <span class="weight-badge">${item.weight}</span>
+      `;
+      div.onclick = () => {
+        dayObj[item.key] = !dayObj[item.key];
+        saveState();
+        renderWeek();
+        if (dayObj[item.key]) showToast("Bien noté pour aujourd'hui ✓");
+      };
+      dailyList.appendChild(div);
+    });
+
+    const dailyCount = (dayObj.meals ? 1 : 0) + (dayObj.water ? 1 : 0);
+    document.getElementById("daily-summary").textContent = `${dailyCount}/2 validés`;
+
+    // Sport checklist
+    const list = document.getElementById("sport-checklist");
+    list.innerHTML = "";
+    const perTaskPct = Math.round(55 / current.tasks.length);
+    current.tasks.forEach(task => {
+      const isDone = !!wData.tasks[task.id];
+      const div = document.createElement("div");
+      div.className = `check-item ${isDone ? 'done' : ''}`;
+      div.innerHTML = `
+        <div class="check-left">
+          <div class="checkbox-circle">${isDone ? '✓' : ''}</div>
+          <div>
+            <div class="check-title">${task.title}</div>
+            <div class="check-sub">${task.sub}</div>
+          </div>
+        </div>
+        <span class="weight-badge">+${perTaskPct}%</span>
+      `;
+      div.onclick = () => {
+        wData.tasks[task.id] = !wData.tasks[task.id];
+        saveState();
+        renderWeek();
+        if (wData.tasks[task.id]) showToast("Bravo ! Séance validée 💪");
+      };
+      list.appendChild(div);
+    });
+
+    document.getElementById("weekly-score").textContent = `${calculateWeekScore(current.id)}%`;
+    document.getElementById("streak-count").textContent = `${calculateStreak()} sem. 🔥`;
+  }
+
+  function renderProgress() {
+    const sorted = [...state.measurements].sort((a, b) => new Date(a.date) - new Date(b.date));
+    const first = sorted[0];
+    const latest = sorted[sorted.length - 1];
+
+    // Fat goal 30.9% -> 28.0%
+    const currentFat = latest.fat !== null && latest.fat !== undefined ? latest.fat : START_FAT;
+    const totalToLose = START_FAT - TARGET_FAT; // 2.9 pts
+    const lostSoFar = START_FAT - currentFat;
+    const goalPct = Math.max(0, Math.min(100, Math.round((lostSoFar / totalToLose) * 100)));
+
+    document.getElementById("fat-goal-pct").textContent = `${goalPct}% du cap`;
+    document.getElementById("fat-progress-bar").style.width = `${goalPct}%`;
+
+    const remaining = (currentFat - TARGET_FAT).toFixed(1);
+    let goalMsg = "";
+    if (currentFat <= TARGET_FAT) {
+      goalMsg = "🎉 Objectif 28,0% de masse grasse atteint ! Focus maintien de la force et du tonus.";
+    } else if (lostSoFar > 0) {
+      goalMsg = `Super dynamique : déjà -${lostSoFar.toFixed(1)} pt de masse grasse ! Plus que ${remaining} pt pour atteindre le cap des 28,0%.`;
+    } else {
+      goalMsg = `Point de départ à 30,9% : il reste ${remaining} pt pour atteindre 28,0%. La régularité sport + assiette fait le travail !`;
+    }
+    document.getElementById("fat-goal-msg").textContent = goalMsg;
+
+    document.getElementById("kpi-fat").textContent = `${currentFat.toFixed(1)} %`;
+    const trendFatEl = document.getElementById("trend-fat");
+    if (currentFat <= TARGET_FAT) {
+      trendFatEl.textContent = "Cap 28,0% atteint !";
+      trendFatEl.className = "kpi-trend trend-good";
+    } else if (lostSoFar > 0) {
+      trendFatEl.textContent = `-${lostSoFar.toFixed(1)} pt (reste ${remaining} pt)`;
+      trendFatEl.className = "kpi-trend trend-good";
+    } else {
+      trendFatEl.textContent = `Reste ${remaining} pt vers 28,0%`;
+      trendFatEl.className = "kpi-trend trend-neutral";
+    }
+
+    // Waist
+    const waistEntries = sorted.filter(m => m.waist !== null && m.waist !== undefined && m.waist !== "");
+    if (waistEntries.length > 0) {
+      const firstW = waistEntries[0].waist;
+      const lastW = waistEntries[waistEntries.length - 1].waist;
+      document.getElementById("kpi-waist").textContent = `${lastW} cm`;
+      const el = document.getElementById("trend-waist");
+      if (waistEntries.length > 1) {
+        const diff = (lastW - firstW).toFixed(1);
+        el.textContent = diff <= 0 ? `${diff} cm (ventre affiné !)` : `+${diff} cm`;
+        el.className = `kpi-trend ${diff <= 0 ? 'trend-good' : 'trend-warn'}`;
+      } else {
+        el.textContent = `Réf : ${firstW} cm`;
+      }
+    }
+
+    // Muscle
+    if (latest.muscle) {
+      document.getElementById("kpi-muscle").textContent = `${latest.muscle} kg`;
+      const diffM = (latest.muscle - first.muscle).toFixed(2);
+      const elM = document.getElementById("trend-muscle");
+      if (sorted.length > 1) {
+        elM.textContent = diffM >= 0 ? `+${diffM} kg (muscle préservé !)` : `${diffM} kg vs départ`;
+        elM.className = `kpi-trend ${diffM >= -0.2 ? 'trend-good' : 'trend-warn'}`;
+      }
+    }
+
+    // Weight
+    if (latest.weight) {
+      document.getElementById("kpi-weight").textContent = `${latest.weight} kg`;
+      if (sorted.length > 1) {
+        const diffW = (latest.weight - first.weight).toFixed(1);
+        const elW = document.getElementById("trend-weight");
+        elW.textContent = `${diffW > 0 ? '+' : ''}${diffW} kg vs départ`;
+        elW.className = "kpi-trend trend-neutral";
+      }
+    }
+
+    // History
+    const hist = document.getElementById("history-list");
+    hist.innerHTML = "";
+    [...sorted].reverse().forEach(m => {
+      const row = document.createElement("div");
+      row.className = "history-row";
+      row.innerHTML = `
+        <div>
+          <strong>${m.date}</strong><br>
+          <span style="color:var(--muted);">
+            ${m.fat !== null && m.fat !== undefined ? 'MG: ' + m.fat + '%' : ''}
+            ${m.waist ? ' • Taille: ' + m.waist + ' cm' : ''}
+            ${m.muscle ? ' • Muscle: ' + m.muscle + ' kg' : ''}
+            ${m.weight ? ' • Poids: ' + m.weight + ' kg' : ''}
+          </span>
+        </div>
+        ${m.date !== "2026-09-28" ? `<button class="btn-secondary" onclick="deleteMeasurement('${m.date}')">✕</button>` : '<span style="font-size:11px;color:var(--muted);">Réf.</span>'}
+      `;
+      hist.appendChild(row);
+    });
+  }
+
+  function addMeasurement() {
+    const date = document.getElementById("in-date").value;
+    if (!date) { alert("Choisis une date."); return; }
+    const fatVal = document.getElementById("in-fat").value;
+    const fat = fatVal !== "" ? parseFloat(fatVal) : null;
+    const waist = parseFloat(document.getElementById("in-waist").value) || null;
+    const muscle = parseFloat(document.getElementById("in-muscle").value) || null;
+    const weight = parseFloat(document.getElementById("in-weight").value) || null;
+    const visceral = parseInt(document.getElementById("in-visceral").value) || null;
+
+    if (fat === null && !waist && !muscle && !weight) {
+      alert("Renseigne au moins une valeur.");
+      return;
+    }
+
+    state.measurements = state.measurements.filter(m => m.date !== date);
+    state.measurements.push({ date, fat, waist, muscle, weight, visceral });
+    saveState();
+    renderProgress();
+    showToast("Mesures enregistrées 📊");
+
+    ["in-fat", "in-waist", "in-muscle", "in-weight", "in-visceral"].forEach(id => document.getElementById(id).value = "");
+  }
+
+  function deleteMeasurement(date) {
+    state.measurements = state.measurements.filter(m => m.date !== date);
+    saveState();
+    renderProgress();
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(`tab-${tabName}`).classList.add("active");
+    btn.classList.add("active");
+    if (tabName === "progress") renderProgress();
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mon-elan-sauvegarde.json";
+    a.click();
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        state = JSON.parse(e.target.result);
+        saveState();
+        renderWeek();
+        renderProgress();
+        showToast("Données restaurées !");
+      } catch {
+        alert("Fichier invalide.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  document.getElementById("in-date").valueAsDate = new Date();
+  renderWeek();
+</script>
+</body>
+</html>
